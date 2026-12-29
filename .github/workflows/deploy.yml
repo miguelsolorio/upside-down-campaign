@@ -1,4 +1,6 @@
 # Builds the game and publishes it to GitHub Pages on every push to main.
+
+# Cloudflare Pages publishes https://upsidedown.miguelsolorio.com/ directly from GitHub.
 name: Deploy to GitHub Pages
 
 on:
@@ -32,7 +34,7 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: ./
-          VITE_SITE_URL: https://miguelsolorio.com/projects/upside-down-campaign
+          VITE_SITE_URL: https://upsidedown.miguelsolorio.com
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
@@ -46,11 +48,3 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
-
-  deploy-site:
-    needs: build
-    uses: miguelsolorio/miguelsolorio.com/.github/workflows/deploy-project.yml@master
-    secrets:
-      FTP_SERVER: ${{ secrets.FTP_SERVER }}
-      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
